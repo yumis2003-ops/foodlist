@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshKeep | 食材・日用品の消費期限メモ</title>
+  <meta name="description" content="買った食材や日用品の消費期限・賞味期限をスマートに登録・管理し、期限が近づくと色変化とスマートなアラートで直感的に通知するプレミアムなストック管理・期限メモアプリ。">
+
+  <!-- SEO & Social Meta Tags -->
+  <meta property="og:title" content="FreshKeep | 食材・日用品の消費期限メモ">
+  <meta property="og:description" content="買った食材や日用品の消費期限・賞味期限をスマートに登録・管理。期限が近づくと自動で色変化し、無駄な廃棄をゼロにします。">
+  <meta property="og:type" content="website">
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Symbols for Premium Icons -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet">
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation (top-nav) -->
+  <nav class="top-nav" id="top-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="material-symbols-outlined brand-icon">nest_eco_gheet</span>
+        <span class="brand-name">FreshKeep</span>
+      </div>
+      <div class="nav-actions">
+        <a href="#add-item-section" class="button-primary" id="nav-add-btn">
+          <span class="material-symbols-outlined btn-icon-inline">add</span>
+          新規登録
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero & Main Layout -->
+  <main class="main-content">
+
+    <!-- Hero Band (hero-band) -->
+    <header class="hero-band" id="hero-welcome">
+      <div class="hero-container">
+        <div class="hero-text">
+          <span class="badge-yellow">ACTIVE STORAGE</span>
+          <h1 id="main-headline">いつもの食材・日用品を、新鮮なうちに。</h1>
+          <p class="hero-sub">
+            FreshKeepは、買ったものと消費期限を登録し、期限切れや期限間近を美しいアラート色でビジュアル通知するプレミアム・ストックトラッカーです。食品ロスや日用品の買い忘れをスマートに防ぎます。</p>
+        </div>
+
+        <!-- Quick Stats Callout -->
+        <div class="hero-stats">
+          <div class="stat-card" id="stat-total-card">
+            <span class="stat-number" id="stat-total">0</span>
+            <span class="stat-label">登録アイテム</span>
+          </div>
+          <div class="stat-card urgent" id="stat-urgent-card">
+            <span class="stat-number" id="stat-urgent">0</span>
+            <span class="stat-label">期限間近 (3日以内)</span>
+          </div>
+          <div class="stat-card expired" id="stat-expired-card">
+            <span class="stat-number" id="stat-expired">0</span>
+            <span class="stat-label">期限超過</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Expiry Banner (Premium Micro-alert) -->
+    <div id="global-alert-banner" class="global-alert-banner hidden">
+      <div class="alert-banner-content">
+        <span class="material-symbols-outlined alert-banner-icon">warning</span>
+        <span class="alert-banner-text" id="global-alert-text">期限が切れている、または期限間近のアイテムがあります！</span>
+      </div>
+    </div>
+
+    <!-- Content Sections Centered Grid -->
+    <div class="content-container">
+
+      <!-- Left/Top Section: Add Item Form -->
+      <section class="form-section-container" id="add-item-section">
+        <div class="feature-card-dark">
+          <div class="card-header">
+            <span class="material-symbols-outlined header-icon">assignment_add</span>
+            <h2 class="section-title">アイテムを登録</h2>
+          </div>
+
+          <form id="add-item-form" class="add-item-form" autocomplete="off">
+            <!-- Item Name -->
+            <div class="form-group">
+              <label for="item-name" class="form-label">品名 <span class="required">*</span></label>
+              <input type="text" id="item-name" class="text-input" placeholder="例: 牛乳、卵、ティッシュペーパー" required>
+            </div>
+
+            <!-- Category & Expiry Flex Row -->
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="item-category" class="form-label">カテゴリ <span class="required">*</span></label>
+                <select id="item-category" class="text-input select-input" required>
+                  <option value="" disabled selected>選択してください</option>
+                  <option value="food">食材 / 食品</option>
+                  <option value="daily">日用品 / 消耗品</option>
+                  <option value="other">その他</option>
+                </select>
+              </div>
+
+              <div class="form-group flex-1">
+                <label for="item-expiry" class="form-label">消費期限 <span class="required">*</span></label>
+                <input type="date" id="item-expiry" class="text-input date-input" required>
+              </div>
+            </div>
+
+            <!-- Memo Description -->
+            <div class="form-group">
+              <label for="item-memo" class="form-label">メモ / 保管場所</label>
+              <input type="text" id="item-memo" class="text-input" placeholder="例: 冷蔵庫のドアポケット、洗面台の下">
+            </div>
+
+            <!-- Submit button -->
+            <div class="form-actions">
+              <button type="submit" class="button-primary" id="add-submit-btn">
+                <span class="material-symbols-outlined btn-icon">check_circle</span>
+                リストに追加する
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right/Bottom Section: Stock List -->
+      <section class="list-section-container" id="stock-list-section">
+
+        <!-- Filter and Search Header -->
+        <div class="list-controls-card">
+          <!-- Realtime Search Bar -->
+          <div class="search-box">
+            <span class="material-symbols-outlined search-icon">search</span>
+            <input type="text" id="search-input" class="text-input search-input" placeholder="登録アイテムを検索...">
+          </div>
+
+          <!-- Category Tabs & Sort Flex -->
+          <div class="controls-row">
+            <!-- Tabs (category-tab) -->
+            <div class="category-tabs" id="category-tabs" role="tablist">
+              <button class="category-tab-active" data-category="all" role="tab" aria-selected="true"
+                id="tab-all">すべて</button>
+              <button class="category-tab" data-category="food" role="tab" aria-selected="false"
+                id="tab-food">食材</button>
+              <button class="category-tab" data-category="daily" role="tab" aria-selected="false"
+                id="tab-daily">日用品</button>
+              <button class="category-tab" data-category="other" role="tab" aria-selected="false"
+                id="tab-other">その他</button>
+            </div>
+
+            <!-- Sort dropdown -->
+            <div class="sort-selector">
+              <label for="sort-select" class="sort-label">並び替え:</label>
+              <select id="sort-select" class="text-input sort-select">
+                <option value="expiry-asc">期限が近い順</option>
+                <option value="expiry-desc">期限が遠い順</option>
+                <option value="created-desc">登録が新しい順</option>
+                <option value="name-asc">名前順 (A-Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expiry Cards List Wrapper -->
+        <div class="list-header-bar">
+          <h3 class="list-count-title">ストックリスト (<span id="filtered-count">0</span>)</h3>
+          <button id="clear-all-expired-btn" class="button-secondary btn-sm hidden">
+            <span class="material-symbols-outlined btn-icon-inline">delete_sweep</span>
+            期限切れを一括削除
+          </button>
+        </div>
+
+        <!-- Item Cards Container -->
+        <div class="items-grid" id="items-grid">
+          <!-- JavaScript will populate items here -->
+
+          <!-- Empty State (Fallback visually stunning card) -->
+          <div class="empty-state-card" id="empty-state">
+            <span class="material-symbols-outlined empty-icon">inventory_2</span>
+            <h4>登録されているストックがありません</h4>
+            <p>上のフォームから食材や日用品を登録して、消費期限を追跡しましょう。</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <span class="material-symbols-outlined footer-icon">nest_eco_gheet</span>
+        <span class="footer-brand-name">FreshKeep</span>
+      </div>
+      <p class="footer-desc">買ったものと期限を美しくスマートに記録し、無駄のない持続可能なライフスタイルをサポートします。</p>
+      <div class="footer-bottom">
+        <span class="copyright">©︎yumis2003-ops All Rights Reserved.</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Logic script -->
+  <script src="app.js"></script>
+</body>
+
+</html>
